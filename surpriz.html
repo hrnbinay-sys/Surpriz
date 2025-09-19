@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎁 Sürpriz Kutun 🎁</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+    .gift-box {
+      width: 150px;
+      height: 150px;
+      background: #ff4d6d;
+      border-radius: 15px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .gift-box::before, .gift-box::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+    }
+    .gift-box::before {
+      width: 20px;
+      height: 100%;
+      left: 65px;
+      top: 0;
+    }
+    .gift-box::after {
+      width: 100%;
+      height: 20px;
+      top: 65px;
+      left: 0;
+    }
+    .lid {
+      width: 170px;
+      height: 40px;
+      background: #ff4d6d;
+      position: absolute;
+      top: -40px;
+      left: -10px;
+      border-radius: 10px 10px 0 0;
+    }
+    .message {
+      display: none;
+      text-align: center;
+      color: #fff;
+      font-size: 20px;
+      max-width: 80%;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: yellow;
+      top: -10px;
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="gift-box" onclick="openGift()">
+    <div class="lid"></div>
+  </div>
+  <div class="message" id="message">
+    <p>Yağmurum iyi ki doğdun 💖 sen hayatıma girdiğin günden beri her şey daha güzel daha anlamlı senin gülüşün bana dünyanın en değerli şeyi gibi geliyor senin varlığın bana huzur veriyor yeni yaşında yanında olamasam bile kalbim dualarım ve sevgim hep seninle dilerim ki bu yaşında tüm hayallerin gerçekleşsin seni üzen hiçbir şey olmasın sen benim için en özel insansın seni tanımak ve sevmek benim en büyük şansım iyi ki varsın iyi ki benim sevdiğimsin❤️ nice mutlu sağlıklı huzurlu senelere birlikte inşallah</p>
+    <h2>🎂 Seni çok seviyorum 💖</h2>
+  </div>
+
+  <script>
+    function openGift() {
+      document.querySelector('.gift-box').style.display = 'none';
+      document.getElementById('message').style.display = 'block';
+      for(let i=0; i<50; i++){
+        let confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.animationDuration = (2+Math.random()*3)+'s';
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>
